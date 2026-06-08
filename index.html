@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shopify + AliExpress Dropshipping Launch Lab</title>
+<style>
+:root{
+  --bg:#0b1020;--panel:#121a32;--panel2:#17213f;--ink:#eef4ff;--muted:#b9c5dd;
+  --brand:#74f0c0;--brand2:#7aa7ff;--warn:#ffd166;--danger:#ff8b8b;--line:#2a365d;
+  --card:#10182e;--shadow:0 20px 60px rgba(0,0,0,.28);--r:22px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:
+radial-gradient(circle at 10% 0%,rgba(116,240,192,.18),transparent 34%),
+radial-gradient(circle at 90% 8%,rgba(122,167,255,.20),transparent 32%),var(--bg);color:var(--ink)}
+a{color:var(--brand)}
+.wrap{max-width:1160px;margin:auto;padding:0 22px}
+header{position:sticky;top:0;z-index:10;background:rgba(11,16,32,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav{display:flex;gap:10px;overflow:auto;padding:12px 0}
+nav a{white-space:nowrap;text-decoration:none;color:var(--muted);border:1px solid var(--line);padding:8px 12px;border-radius:999px;font-size:.9rem}
+nav a:hover{color:var(--ink);border-color:var(--brand)}
+.hero{padding:72px 0 44px}
+.kicker{color:var(--brand);font-weight:800;text-transform:uppercase;letter-spacing:.12em;font-size:.78rem}
+h1{font-size:clamp(2.3rem,7vw,5.3rem);line-height:.95;margin:14px 0 18px;letter-spacing:-.07em}
+h2{font-size:clamp(1.7rem,4vw,2.7rem);line-height:1.05;margin:0 0 14px;letter-spacing:-.04em}
+h3{margin:0 0 8px;font-size:1.08rem}
+p{margin:0 0 14px;color:var(--muted)}
+.heroGrid,.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:24px}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015));border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:24px}
+.promise{font-size:1.18rem;color:#dce7ff;max-width:780px}
+.badges{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}
+.badge{background:rgba(116,240,192,.12);color:#dffff2;border:1px solid rgba(116,240,192,.34);padding:8px 11px;border-radius:999px;font-weight:700;font-size:.88rem}
+.badge.blue{background:rgba(122,167,255,.12);border-color:rgba(122,167,255,.35)}
+section{padding:34px 0;scroll-margin-top:78px}
+.notice{border:1px solid rgba(255,209,102,.42);background:rgba(255,209,102,.1);border-radius:18px;padding:16px;color:#ffe9a9}
+.notice b{color:#fff0bd}
+.path{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.step{padding:16px;border-radius:18px;background:var(--panel);border:1px solid var(--line);position:relative}
+.step strong{display:block;color:var(--brand);font-size:.82rem;margin-bottom:6px}
+.lessons{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.lesson{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.lesson span{display:inline-block;margin-bottom:10px;color:var(--brand2);font-weight:800;font-size:.82rem}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.tabBtn,.quizBtn{cursor:pointer;border:1px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:999px;padding:10px 14px;font-weight:800}
+.tabBtn.active{background:linear-gradient(90deg,var(--brand),var(--brand2));color:#08101f;border-color:transparent}
+.tabPanel{display:none}
+.tabPanel.active{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.task{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px}
+.checks{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+label.check{display:flex;gap:10px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:12px;color:var(--muted)}
+input[type=checkbox]{accent-color:#74f0c0;margin-top:4px}
+.accordion{display:grid;gap:10px}
+.acc{border:1px solid var(--line);border-radius:16px;background:var(--panel);overflow:hidden}
+.acc button{width:100%;text-align:left;background:transparent;color:var(--ink);border:0;padding:16px;font-weight:850;font-size:1rem;cursor:pointer}
+.acc .body{display:none;padding:0 16px 16px;color:var(--muted)}
+.acc.open .body{display:block}
+.quiz{display:grid;gap:12px}
+.q{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px}
+.answer{display:none;margin-top:10px;color:#dffff2;border-left:3px solid var(--brand);padding-left:12px}
+.answer.show{display:block}
+.table{display:grid;gap:8px}
+.row{display:grid;grid-template-columns:1fr 1.1fr;gap:12px;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.footer{padding:34px 0 52px;border-top:1px solid var(--line);margin-top:26px}
+.small{font-size:.9rem;color:#94a4c4}
+@media(max-width:900px){
+ .heroGrid,.grid{grid-template-columns:1fr}.path{grid-template-columns:1fr 1fr}.lessons,.tabPanel.active{grid-template-columns:1fr}.checks{grid-template-columns:1fr}.row{grid-template-columns:1fr}
+ h1{letter-spacing:-.045em}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <nav aria-label="Course navigation">
+      <a href="#hero">Start</a><a href="#fit">Fit</a><a href="#path">Path</a><a href="#lessons">Lessons</a>
+      <a href="#practice">Practice</a><a href="#projects">Projects</a><a href="#quiz">Quiz</a>
+      <a href="#resources">Resources</a><a href="#plan">Routine</a><a href="#mastery">Mastery</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section id="hero" class="hero">
+  <div class="wrap heroGrid">
+    <div>
+      <div class="kicker">Interactive Mini-Course</div>
+      <h1>Shopify + AliExpress Dropshipping Launch Lab</h1>
+      <p class="promise">Build a small, responsible dropshipping storefront concept from scratch: niche, product shortlist, supplier checks, Shopify structure, pricing math, launch plan, and customer promise.</p>
+      <div class="badges">
+        <span class="badge">Level: Beginner</span><span class="badge blue">Duration: 10–14 days</span>
+        <span class="badge">Outcome: Launch-ready store blueprint</span><span class="badge blue">Budget: Free/low-cost tools first</span>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Your end result</h3>
+      <p>A validated niche board, 3–5 product candidates, supplier-risk notes, a Shopify page map, pricing worksheet logic, policy checklist, first traffic experiment, and a capstone launch brief.</p>
+      <div class="notice"><b>Responsible-use note:</b> This course is educational, not legal, tax, accounting, or income advice. Verify rules, platform terms, product safety, ad claims, taxes, customs, and refund obligations before selling.</div>
+    </div>
+  </div>
+</section>
+
+<section id="fit">
+  <div class="wrap grid">
+    <div class="card">
+      <h2>Who this is for</h2>
+      <p>This is for first-time ecommerce learners, creators testing a niche store, and side-hustle builders who want a practical path without inventory. You only need browser confidence, spreadsheet basics, and the patience to validate before launching.</p>
+      <p>It is also useful if you already opened a Shopify trial but feel stuck choosing products, writing pages, setting policies, or judging whether a supplier is safe enough to test.</p>
+    </div>
+    <div class="card">
+      <h2>The problem it solves</h2>
+      <p>Dropshipping looks simple, but beginners often skip the hard parts: supplier screening, shipping expectations, returns, margins, product claims, customer support, and realistic traffic testing.</p>
+      <p>This course turns the messy process into a guided sequence so every decision has a reason and every output supports the final launch brief.</p>
+    </div>
+  </div>
+</section>
+
+<section id="path">
+  <div class="wrap">
+    <h2>Learning path overview</h2>
+    <p>The progression moves from understanding the model to proving readiness. Do not build the storefront before the niche, product, and supplier assumptions are clear.</p>
+    <div class="path">
+      <div class="step"><strong>1. Model</strong><p>Understand order flow, seller responsibility, and risk.</p></div>
+      <div class="step"><strong>2. Market</strong><p>Choose a narrow niche with observable demand.</p></div>
+      <div class="step"><strong>3. Offer</strong><p>Shortlist products that solve a clear problem.</p></div>
+      <div class="step"><strong>4. Store</strong><p>Map pages, trust signals, checkout, and policies.</p></div>
+      <div class="step"><strong>5. Test</strong><p>Run a small traffic experiment and review data.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="lessons">
+  <div class="wrap">
+    <h2>Lesson roadmap</h2>
+    <div class="lessons">
+      <div class="lesson"><span>Lesson 1</span><h3>Dropshipping reality check</h3><p>Map the customer → store → supplier → customer journey. Identify what you control and what the supplier controls.</p></div>
+      <div class="lesson"><span>Lesson 2</span><h3>Niche selection</h3><p>Pick one audience, one recurring problem, and one buying trigger. Avoid vague general stores at first.</p></div>
+      <div class="lesson"><span>Lesson 3</span><h3>Product criteria</h3><p>Screen for non-branded items, clear use cases, manageable shipping, review quality, and margin room.</p></div>
+      <div class="lesson"><span>Lesson 4</span><h3>Supplier due diligence</h3><p>Check feedback, processing time, shipping options, product consistency, support responsiveness, and refund handling.</p></div>
+      <div class="lesson"><span>Lesson 5</span><h3>Shopify store map</h3><p>Plan homepage, collection, product page, FAQ, contact, shipping, returns, privacy, and terms pages.</p></div>
+      <div class="lesson"><span>Lesson 6</span><h3>Product page conversion</h3><p>Write benefits, proof, specs, objections, delivery expectations, return terms, and product-care notes.</p></div>
+      <div class="lesson"><span>Lesson 7</span><h3>Pricing and margin</h3><p>Estimate product cost, shipping, transaction fees, ad spend, returns, discounts, and target contribution margin.</p></div>
+      <div class="lesson"><span>Lesson 8</span><h3>Traffic experiments</h3><p>Choose one channel: short-form content, search-friendly articles, influencer outreach, or low-budget ads.</p></div>
+      <div class="lesson"><span>Lesson 9</span><h3>Launch readiness</h3><p>Review policies, tracking, support scripts, refund workflows, analytics, and supplier backup plan.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="practice">
+  <div class="wrap">
+    <h2>Practical exercises</h2>
+    <p>Use the tabs to choose your current difficulty level. Complete each exercise as a course deliverable.</p>
+    <div class="tabs">
+      <button class="tabBtn active" data-tab="beg">Beginner</button>
+      <button class="tabBtn" data-tab="int">Intermediate</button>
+      <button class="tabBtn" data-tab="adv">Advanced</button>
+    </div>
+    <div id="beg" class="tabPanel active">
+      <div class="task"><h3>Audience sentence</h3><p>Write: “I help [audience] solve [problem] with [product category].”</p></div>
+      <div class="task"><h3>Product reject list</h3><p>List 10 products you will not sell because of branding, fragility, safety, claims, or shipping risk.</p></div>
+      <div class="task"><h3>Policy scan</h3><p>Draft plain-language shipping, return, and contact expectations before adding products.</p></div>
+    </div>
+    <div id="int" class="tabPanel">
+      <div class="task"><h3>Supplier comparison</h3><p>Compare three suppliers on feedback, processing, shipping, variants, images, and support quality.</p></div>
+      <div class="task"><h3>Margin test</h3><p>Model best, normal, and bad-case profit after product cost, shipping, fees, refunds, and marketing.</p></div>
+      <div class="task"><h3>Product page teardown</h3><p>Rewrite one product page to answer the customer’s top five objections.</p></div>
+    </div>
+    <div id="adv" class="tabPanel">
+      <div class="task"><h3>Offer bundle</h3><p>Create a bundle from one supplier to avoid split shipments and improve average order value.</p></div>
+      <div class="task"><h3>Traffic test brief</h3><p>Define creative angle, audience, budget cap, success metric, and stop-loss rule.</p></div>
+      <div class="task"><h3>Support simulation</h3><p>Write replies for late delivery, damaged item, refund request, and sizing/spec confusion.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap grid">
+    <div class="card">
+      <h2>Projects that prove skill</h2>
+      <div class="checks">
+        <label class="check"><input type="checkbox"> Niche validation board with 3 buying triggers.</label>
+        <label class="check"><input type="checkbox"> Product shortlist with supplier-risk notes.</label>
+        <label class="check"><input type="checkbox"> Shopify page map and trust-signal checklist.</label>
+        <label class="check"><input type="checkbox"> Pricing logic with break-even estimate.</label>
+        <label class="check"><input type="checkbox"> Product page draft with objection handling.</label>
+        <label class="check"><input type="checkbox"> First 7-day traffic experiment plan.</label>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Capstone option</h2>
+      <p><b>Launch Readiness Brief:</b> Prepare a 5-page store-launch plan that includes the market, customer, products, supplier evidence, store structure, customer policies, pricing assumptions, traffic plan, and risk controls.</p>
+      <p><b>Deliverables:</b> niche statement, 3 product cards, supplier comparison table, homepage wireframe notes, product page copy, policy checklist, traffic test plan, and go/no-go decision.</p>
+    </div>
+  </div>
+</section>
+
+<section id="quiz">
+  <div class="wrap">
+    <h2>Knowledge check</h2>
+    <div class="quiz">
+      <div class="q"><h3>1. Who is responsible for customer service in dropshipping?</h3><p>A supplier ships the item, but who handles the customer relationship?</p><button class="quizBtn">Reveal answer</button><div class="answer">The store owner. Even when a supplier fulfills the order, the seller is responsible for clear communication, tracking, refunds, and customer support.</div></div>
+      <div class="q"><h3>2. Why avoid branded or knockoff products?</h3><p>What is the practical risk?</p><button class="quizBtn">Reveal answer</button><div class="answer">They can create legal, trust, payment, marketplace, and chargeback problems. Beginners should focus on non-branded, clearly described products unless they have verified authorization.</div></div>
+      <div class="q"><h3>3. What should be tested before scaling ads?</h3><p>Name at least three assumptions.</p><button class="quizBtn">Reveal answer</button><div class="answer">Audience interest, product-page clarity, supplier reliability, shipping expectations, checkout function, support workflow, and margin after marketing costs.</div></div>
+      <div class="q"><h3>4. What makes a good first dropshipping product?</h3><p>Think beyond trendiness.</p><button class="quizBtn">Reveal answer</button><div class="answer">A clear problem or passion fit, manageable shipping, good supplier evidence, enough margin, low safety/claims risk, and content-friendly benefits.</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="resources">
+  <div class="wrap grid">
+    <div class="card">
+      <h2>Resource library</h2>
+      <div class="accordion">
+        <div class="acc"><button>Shopify foundations</button><div class="body">Use Shopify Help Center pages for store setup, payments, markets, shipping, taxes, domains, policies, and app integrations. Verify pricing and plan features directly inside Shopify before committing.</div></div>
+        <div class="acc"><button>Supplier research</button><div class="body">Use AliExpress product pages, supplier profiles, order history, reviews, delivery estimates, and direct supplier messages. Order samples when possible before public launch.</div></div>
+        <div class="acc"><button>Compliance checks</button><div class="body">Review official consumer-protection guidance for shipping promises, returns, reviews, endorsements, email marketing, privacy, product safety, and local tax rules.</div></div>
+        <div class="acc"><button>Verification habit</button><div class="body">Fast-changing topics like shipping routes, apps, fees, policies, and ad-platform rules should be checked again before each launch or campaign.</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Tools needed</h2>
+      <div class="table">
+        <div class="row"><b>Storefront</b><span>Shopify trial/plan, theme editor, policy pages, analytics.</span></div>
+        <div class="row"><b>Products</b><span>AliExpress, Shopify supplier apps, spreadsheet for scoring.</span></div>
+        <div class="row"><b>Creative</b><span>Canva/free design tools, phone camera, product mockups only when truthful.</span></div>
+        <div class="row"><b>Research</b><span>Google Trends, marketplace search, competitor reviews, social comments.</span></div>
+        <div class="row"><b>Support</b><span>Dedicated email, FAQ page, order tracking workflow, refund templates.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="plan">
+  <div class="wrap grid">
+    <div class="card">
+      <h2>10-day study plan</h2>
+      <div class="path">
+        <div class="step"><strong>Day 1</strong><p>Model + risks</p></div><div class="step"><strong>Day 2</strong><p>Niche scan</p></div>
+        <div class="step"><strong>Day 3</strong><p>Product shortlist</p></div><div class="step"><strong>Day 4</strong><p>Supplier checks</p></div>
+        <div class="step"><strong>Day 5</strong><p>Store map</p></div><div class="step"><strong>Day 6</strong><p>Product pages</p></div>
+        <div class="step"><strong>Day 7</strong><p>Policies</p></div><div class="step"><strong>Day 8</strong><p>Pricing</p></div>
+        <div class="step"><strong>Day 9</strong><p>Traffic test</p></div><div class="step"><strong>Day 10</strong><p>Capstone</p></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Weekly routine</h2>
+      <p><b>Monday:</b> review niche signals and competitor reviews.</p>
+      <p><b>Tuesday:</b> supplier communication and product evidence.</p>
+      <p><b>Wednesday:</b> page copy, images, FAQs, and policy clarity.</p>
+      <p><b>Thursday:</b> traffic content or ad creative drafts.</p>
+      <p><b>Friday:</b> data review, support improvements, and go/no-go decisions.</p>
+    </div>
+  </div>
+</section>
+
+<section id="mistakes">
+  <div class="wrap">
+    <h2>Common mistakes and how to avoid them</h2>
+    <div class="accordion">
+      <div class="acc"><button>Picking products only because they look trendy</button><div class="body">Use a scorecard: audience fit, margin, supplier evidence, shipping clarity, claim risk, content potential, and repeat-purchase potential.</div></div>
+      <div class="acc"><button>Hiding long shipping times</button><div class="body">State realistic delivery expectations clearly before purchase. Under-promising is safer than creating refund requests and chargebacks.</div></div>
+      <div class="acc"><button>Using supplier photos without checking accuracy</button><div class="body">Check what the product really includes, variations, sizes, materials, and limitations. Order a sample when feasible.</div></div>
+      <div class="acc"><button>Scaling ads before the basics work</button><div class="body">First confirm product-page clarity, checkout, tracking, support scripts, margin, and supplier processing consistency.</div></div>
+      <div class="acc"><button>Making medical, safety, or income-style claims</button><div class="body">Avoid claims you cannot substantiate. Use plain, accurate benefits and consult qualified experts for regulated categories.</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="mastery">
+  <div class="wrap card">
+    <h2>Final mastery checklist</h2>
+    <div class="checks">
+      <label class="check"><input type="checkbox"> I can explain dropshipping order flow and my seller responsibilities.</label>
+      <label class="check"><input type="checkbox"> I have a focused niche and clear customer problem.</label>
+      <label class="check"><input type="checkbox"> I rejected risky products before choosing candidates.</label>
+      <label class="check"><input type="checkbox"> I compared suppliers using evidence, not only price.</label>
+      <label class="check"><input type="checkbox"> I know my margin before marketing spend.</label>
+      <label class="check"><input type="checkbox"> My store map includes policies, contact, FAQ, and trust signals.</label>
+      <label class="check"><input type="checkbox"> My product page handles objections and shipping expectations.</label>
+      <label class="check"><input type="checkbox"> I have a small traffic test with a stop-loss rule.</label>
+      <label class="check"><input type="checkbox"> I know what must be verified again before launch.</label>
+      <label class="check"><input type="checkbox"> My capstone brief gives a clear go/no-go decision.</label>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p><b>Responsible use:</b> This mini-course is educational and does not guarantee sales, profit, platform approval, or legal compliance. Verify Shopify terms, supplier terms, product safety, advertising rules, tax/customs obligations, privacy requirements, and consumer-protection rules for your selling locations.</p>
+    <p class="small">Verification anchors used while designing this course: Shopify Help Center dropshipping guidance, Shopify AliExpress dropshipping guide, Shopify dropshipping beginner guide, FTC online advertising/marketing guidance, and FTC online shopping delivery/refund guidance.</p>
+    <p class="small">
+      Source links:
+      <a href="https://help.shopify.com/en/manual/products/dropshipping">Shopify Help: Dropshipping</a> ·
+      <a href="https://www.shopify.com/blog/117607173-the-definitive-guide-to-dropshipping-with-aliexpress">Shopify AliExpress Guide</a> ·
+      <a href="https://www.shopify.com/blog/dropshipping-guide">Shopify Dropshipping Guide</a> ·
+      <a href="https://www.ftc.gov/business-guidance/advertising-marketing/online-advertising-marketing">FTC Advertising & Marketing</a> ·
+      <a href="https://consumer.ftc.gov/online-shopping">FTC Online Shopping</a>
+    </p>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll(".tabBtn").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    document.querySelectorAll(".tabBtn").forEach(b=>b.classList.remove("active"));
+    document.querySelectorAll(".tabPanel").forEach(p=>p.classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById(btn.dataset.tab).classList.add("active");
+  });
+});
+document.querySelectorAll(".acc button").forEach(btn=>{
+  btn.addEventListener("click",()=>btn.parentElement.classList.toggle("open"));
+});
+document.querySelectorAll(".quizBtn").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    btn.nextElementSibling.classList.toggle("show");
+    btn.textContent = btn.nextElementSibling.classList.contains("show") ? "Hide answer" : "Reveal answer";
+  });
+});
+</script>
+</body>
+</html>
